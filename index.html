@@ -41,6 +41,20 @@
   html { transition: background-color .35s ease, color .35s ease; }
   ::selection { background: var(--accent); color: #fff; }
 
+  /* Link zur Spielhalle */
+  .hall-link {
+    display:flex; align-items:center; gap:14px; margin:18px 0 6px; padding:14px 18px;
+    background:#8E1622; color:#fff; text-decoration:none;
+    border:3px solid #E8B83A; border-radius:16px; box-shadow:0 5px 0 #0B3B2A;
+    font-family:'Inter', sans-serif; transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .hall-link:hover { transform:translateY(-2px); box-shadow:0 7px 0 #0B3B2A; }
+  .hall-link:active { transform:translateY(3px); box-shadow:0 2px 0 #0B3B2A; }
+  .hall-link b { display:block; font-size:17px; color:#FFD86B; }
+  .hall-link small { display:block; font-size:13px; opacity:.9; }
+  .hall-sun { font-size:30px; color:#FFD86B; line-height:1; }
+  .hall-go { margin-left:auto; font-size:22px; color:#FFD86B; }
+
 
   .mast .edition.left  { display:flex; gap:8px; align-items:center; }
 
@@ -516,6 +530,12 @@
     <span class="center">Paul stinkt</span>
     <span id="todayRight">—</span>
   </div>
+
+  <a class="hall-link" href="/spielhalle/">
+    <span class="hall-sun" aria-hidden="true">☀</span>
+    <span><b>Neu: Maikos Spielhalle</b><small>Alle Partyspiele im Casino-Look, mit Spielautomat</small></span>
+    <span class="hall-go" aria-hidden="true">→</span>
+  </a>
 
   <div class="section-label">
     <span class="num">02</span>
