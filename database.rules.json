@@ -32,6 +32,15 @@
 
             "$other": { ".validate": false }
           }
+        },
+
+        "fotos": {
+          "$code": {
+            ".read": "auth != null",
+            ".write": "auth != null && (root.child('games').child($game).child('rooms').child($code).child('players').child(auth.uid).exists() || (!newData.exists() && !root.child('games').child($game).child('rooms').child($code).exists()))",
+            ".validate": "$code.matches(/^[A-Z2-9]{5}$/)",
+            "$i": { ".validate": "$i.matches(/^[0-9]{1,2}$/) && newData.isString() && newData.val().length < 40000" }
+          }
         }
       }
     }

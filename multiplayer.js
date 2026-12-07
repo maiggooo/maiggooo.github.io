@@ -82,6 +82,9 @@ const Multiplayer = {
     })().then(id => (me = api.me = id));
     const roomsRef = db.ref(`games/${game}/rooms`);
     const roomRef = code => roomsRef.child(code);
+    // Extra data a game keeps outside the listable rooms (e.g. team photos), readable only with the code.
+    // Deleted together with the room; fails quietly where the rules don't have it.
+    const dropExtras = code => db.ref(`games/${game}/fotos/${code}`).remove().catch(() => {});
     let ref = null, off = null, myName = "", connOff = null;
     const touch = () => ref && ref.child("lastActive").set(Multiplayer.NOW());
 
@@ -93,7 +96,7 @@ const Multiplayer = {
         snap.forEach(r => {
           const v = r.val() || {};
           const idle = now - (v.lastActive || v.createdAt || 0);
-          if ((!v.players && idle > ROOM_IDLE) || now - (v.createdAt || 0) > ROOM_MAX_AGE) r.ref.remove();
+          if ((!v.players && idle > ROOM_IDLE) || now - (v.createdAt || 0) > ROOM_MAX_AGE) r.ref.remove().then(() => dropExtras(r.key), () => {});
         });
       } catch {}
     }
@@ -156,7 +159,7 @@ const Multiplayer = {
           await r.child("players/" + me).onDisconnect().cancel();
           await r.child("players/" + me).remove();
           const left = await r.child("players").get();
-          if (!left.exists()) await r.remove();   // last one out deletes the room
+          if (!left.exists()) { await r.remove(); dropExtras(r.key); }   // last one out deletes the room
         } catch {}
       }
     };
